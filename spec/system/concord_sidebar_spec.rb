@@ -1616,7 +1616,10 @@ RSpec.describe "Concord sidebar" do
       20.times { |i| Fabricate(:category, name: "Campsite #{i.to_s.rjust(2, "0")}") }
       visit("/latest")
       menu = find(".concord-channel-header__menu")
-      page.driver.with_playwright_page do |pw|
+      driver = page.driver
+      browser_page_method =
+        driver.respond_to?(:with_browser_page) ? :with_browser_page : :with_playwright_page
+      driver.public_send(browser_page_method) do |pw|
         pw
           .context
           .new_cdp_session(pw)
