@@ -392,6 +392,10 @@ body.concord-header .d-header > .wrap {
   .filter-input-container {
     position: relative;
 
+    .d-icon.-left {
+      display: none;
+    }
+
     &::before {
       content: "";
       position: absolute;
@@ -442,6 +446,16 @@ body.concord-backed-channel
 
   > .c-navbar-container {
     display: none;
+  }
+}
+
+// The open filter is the only part of that hidden bar that should show.
+.c-routes.--channel > .c-navbar-container:has(.chat-channel__filter-bar) {
+  display: flex;
+  padding-left: 0;
+
+  .chat-channel__filter-bar {
+    height: auto;
   }
 }
 
