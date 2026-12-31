@@ -96,15 +96,23 @@ export default class ChannelHeader extends Component {
     this.appEvents.trigger("header:keyboard-trigger", { type: "user" });
   }
 
-  // In a text channel this is chat's message search, which chat keeps behind
-  // its own (hidden) bar's button; that button is missing when chat search is
-  // off, and then it's site search like anywhere else.
+  // In a text channel this is chat's message search. Its navbar button is
+  // gone while the filter is open, and missing when chat search is off;
+  // then it's site search like anywhere else.
   @action
   openSearch(event) {
     this.#toggleSearch(event.currentTarget);
   }
 
   #toggleSearch(anchor) {
+    const closeFilter = document.querySelector(
+      ".c-routes.--channel .chat-channel__filter-close"
+    );
+    if (closeFilter) {
+      closeFilter.click();
+      return;
+    }
+
     const chatFilter = document.querySelector(
       ".c-routes.--channel .c-navbar__filter"
     );
